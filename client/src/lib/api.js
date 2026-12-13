@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'ironlog_jwt_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -23,7 +24,8 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(path, {
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const response = await fetch(url, {
     ...options,
     headers
   });
@@ -47,8 +49,10 @@ export async function apiRequest(path, options = {}) {
 export const api = {
   health: () => apiRequest('/api/health'),
   auth: {
-    register: (payload) => apiRequest('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
-    login: (payload) => apiRequest('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+    register: (payload) =>
+      apiRequest('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+    login: (payload) =>
+      apiRequest('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
     me: () => apiRequest('/api/auth/me'),
     updatePreferences: (payload) =>
       apiRequest('/api/auth/preferences', { method: 'PATCH', body: JSON.stringify(payload) })

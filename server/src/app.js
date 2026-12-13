@@ -6,22 +6,62 @@ import authRoutes from './routes/authRoutes.js';
 import workoutRoutes from './routes/workoutRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 
-export function createApp() {
-  const app = express();
+export function buildCorsOptions(rawOrigins = process.env.CORS_ORIGIN) {
+  const configured = String(rawOrigins || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 
-  app.use(
-    cors({
+  if (configured.length === 0 || configured.includes('*')) {
+    return {
       origin: true,
       credentials: true
-    })
-  );
+    };
+  }
+
+  return {
+    origin(requestOrigin, callback) {
+      // Allow server-to-server, curl, and Render health probes with no Origin header
+      if (!requestOrigin) {
+        return callback(null, true);
+      }
+      const cleanOrigin = requestOrigin.trim().replace(/\/+$/, '');
+      if (configured.includes(cleanOrigin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true
+  };
+}
+
+export function createApp(options = {}) {
+  const app = express();
+  const isProd = (options.nodeEnv || process.env.NODE_ENV) === 'production';
+
+  app.disable('x-powered-by');
+  app.use(cors(buildCorsOptions(options.corsOrigin ?? process.env.CORS_ORIGIN)));
   app.use(express.json({ limit: '2mb' }));
 
   app.get('/api/health', async (req, res) => {
-    if (mongoose.connection.readyState === 0 && !dbState.isPlaceholder && req.query.skipReconnect !== '1') {
+    if (
+      mongoose.connection.readyState === 0 &&
+      !dbState.isPlaceholder &&
+      req.query.skipReconnect !== '1'
+    ) {
       await connectDB();
     }
+
     const isConnected = mongoose.connection.readyState === 1;
+
+    if (isProd) {
+      return res.json({
+        status: 'ok',
+        database: isConnected ? 'connected' : 'disconnected',
+        message: isConnected ? 'IronLog API & MongoDB connected' : 'Database unavailable'
+      });
+    }
+
     return res.json({
       status: 'ok',
       database: isConnected
@@ -30,7 +70,6 @@ export function createApp() {
           ? 'unconfigured_placeholder'
           : 'disconnected',
       mode: dbState.mode,
-      host: isConnected ? mongoose.connection.host : null,
       message: isConnected
         ? 'IronLog API & MongoDB connected'
         : dbState.error || 'MongoDB is not connected'

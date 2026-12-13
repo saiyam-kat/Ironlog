@@ -7,7 +7,7 @@ import {
   calculateEstimated1RM,
   evaluateSessionWithPRs
 } from '../src/utils/prCalculator.js';
-import { dbState, isPlaceholderUri } from '../src/config/db.js';
+import { dbState, isPlaceholderUri, redactSensitiveText } from '../src/config/db.js';
 import User from '../src/models/User.js';
 import WorkoutSession from '../src/models/WorkoutSession.js';
 import { signToken } from '../src/middleware/auth.js';
@@ -192,4 +192,48 @@ test('bodyMetrics calculates BMI, nutrition targets, workout calories, and relat
   assert.equal(benchRel.ratio, 1.2);
   assert.equal(benchRel.tier, 'Intermediate');
   assert.equal(benchRel.nextTier, 'Advanced');
+});
+
+test('production mode redacts sensitive text, internal health details, and enforces CORS_ORIGIN allowlist', async () => {
+  const leaked = 'Failed connecting to mongodb+srv://admin:SuperSecret123@cluster0.example.mongodb.net/ironlog';
+  const redacted = redactSensitiveText(leaked);
+  assert.equal(redacted.includes('SuperSecret123'), false);
+  assert.equal(redacted.includes('[REDACTED_MONGODB_URI]'), true);
+
+  dbState.isPlaceholder = false;
+  dbState.mode = 'remote_atlas';
+  dbState.error = 'Internal cluster hostname error details';
+
+  const app = createApp({
+    nodeEnv: 'production',
+    corsOrigin: 'https://ironlog.vercel.app'
+  });
+
+  const server = await new Promise((resolve) => {
+    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+  });
+
+  try {
+    const { port } = server.address();
+
+    // Allowed origin receives Access-Control-Allow-Origin
+    const allowedRes = await fetch(`http://127.0.0.1:${port}/api/health?skipReconnect=1`, {
+      headers: { Origin: 'https://ironlog.vercel.app' }
+    });
+    assert.equal(allowedRes.status, 200);
+    assert.equal(allowedRes.headers.get('access-control-allow-origin'), 'https://ironlog.vercel.app');
+
+    const healthJson = await allowedRes.json();
+    assert.equal(healthJson.host, undefined);
+    assert.equal(healthJson.mode, undefined);
+    assert.equal(healthJson.message.includes('Internal cluster'), false);
+
+    // Disallowed origin does NOT receive Access-Control-Allow-Origin
+    const blockedRes = await fetch(`http://127.0.0.1:${port}/api/health?skipReconnect=1`, {
+      headers: { Origin: 'https://malicious.example.com' }
+    });
+    assert.equal(blockedRes.headers.get('access-control-allow-origin'), null);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });

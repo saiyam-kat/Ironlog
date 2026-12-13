@@ -10,6 +10,6 @@ if (!ok) {
 }
 
 const ping = await mongoose.connection.db.admin().ping();
-console.log(`📦 [MongoDB] Ping OK (${JSON.stringify(ping)}) on host: ${mongoose.connection.host}`);
+console.log(`📦 [MongoDB] Ping OK (${JSON.stringify(ping)})`);
 await mongoose.disconnect();
 process.exit(0);
