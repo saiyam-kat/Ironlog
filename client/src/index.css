@@ -7,12 +7,8 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #090d16;
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(163, 230, 53, 0.08), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 40%),
-      radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.05), transparent 45%);
-    background-attachment: fixed;
+    background-color: #111113;
+    color: #f4f4f5;
     min-height: 100vh;
   }
 
@@ -20,7 +16,7 @@
     font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   }
 
-  /* Clean number inputs without ugly default browser spinners */
+  /* Clean number inputs without default browser spinners */
   input[type='number']::-webkit-inner-spin-button,
   input[type='number']::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -31,18 +27,18 @@
   }
 }
 
-/* Custom sleek scrollbar */
+/* Custom minimal monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: #18181b;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.5);
+  background: #3f3f46;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(163, 230, 53, 0.45);
+  background: #71717a;
 }

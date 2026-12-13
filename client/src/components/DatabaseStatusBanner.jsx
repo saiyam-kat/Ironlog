@@ -20,31 +20,31 @@ export default function DatabaseStatusBanner() {
   };
 
   return (
-    <div className="border-b border-amber-500/30 bg-amber-500/10 backdrop-blur-md px-4 py-3 text-amber-200">
+    <div className="border-b border-zinc-800 bg-zinc-900 px-4 py-3 text-zinc-200">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           {isProd ? (
-            <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+            <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
           ) : isPlaceholder ? (
-            <Database className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+            <Database className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
           ) : (
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
           )}
           <div className="text-xs sm:text-sm">
-            <p className="font-semibold text-amber-100">
+            <p className="font-semibold text-zinc-100">
               {isProd
                 ? 'Waking Up IronLog Cloud API...'
                 : isPlaceholder
                   ? 'MongoDB Connection String Needed'
                   : 'Cannot Reach MongoDB Backend'}
             </p>
-            <p className="text-amber-200/80">
+            <p className="text-zinc-400">
               {isProd ? (
                 'The cloud API server may take ~20–30 seconds to wake up from idle. Click Recheck Status in a moment.'
               ) : isPlaceholder ? (
                 <>
-                  Configure <code className="font-mono text-amber-300">MONGODB_URI</code> in{' '}
-                  <code className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-amber-300">
+                  Configure <code className="font-mono text-zinc-200">MONGODB_URI</code> in{' '}
+                  <code className="rounded bg-zinc-950 px-1.5 py-0.5 font-mono text-zinc-200">
                     server/.env
                   </code>{' '}
                   — the backend server auto-reloads on save.
@@ -60,7 +60,7 @@ export default function DatabaseStatusBanner() {
           type="button"
           onClick={handleRetry}
           disabled={checking}
-          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-amber-400/40 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400/25 disabled:opacity-60 sm:self-center"
+          className="inline-flex items-center gap-1.5 self-start rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-60 sm:self-center"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
           Recheck Status

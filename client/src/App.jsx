@@ -15,11 +15,11 @@ function AppRoutes() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#090D16] text-slate-200">
-        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-gradient-to-br from-lime-400 to-emerald-500 text-slate-950 shadow-lg shadow-lime-500/20">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#111113] text-zinc-200">
+        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-zinc-100 text-zinc-950">
           <Dumbbell className="h-6 w-6 stroke-[2.5]" />
         </div>
-        <p className="font-display text-sm font-semibold tracking-wide text-slate-400">
+        <p className="font-display text-sm font-semibold tracking-wide text-zinc-400">
           Loading IronLog...
         </p>
       </div>

@@ -55,7 +55,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
@@ -63,17 +63,17 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-slate-800 bg-[#0D1320] shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-zinc-800 bg-zinc-900 shadow-2xl sm:rounded-3xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-800/90 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime-400/15 text-lime-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-100">
                   <Dumbbell className="h-4.5 w-4.5" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-white">Add Exercise to Session</h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     Tap one or multiple exercises, or type any custom movement
                   </p>
                 </div>
@@ -81,29 +81,29 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-slate-800 bg-slate-900 p-2 text-slate-400 transition hover:text-white"
+                className="rounded-xl border border-zinc-800 bg-zinc-950 p-2 text-zinc-400 transition hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Search & Muscle Filters */}
-            <div className="space-y-3 border-b border-slate-800/80 bg-slate-950/40 px-5 py-3.5">
+            <div className="space-y-3 border-b border-zinc-800 bg-zinc-950/60 px-5 py-3.5">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                 <input
                   type="text"
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Bench Press, Squat, Lat Pulldown, or type a custom exercise..."
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -121,8 +121,8 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                     }}
                     className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                       selectedMuscle === group
-                        ? 'bg-lime-400 text-slate-950'
-                        : 'border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200'
+                        ? 'bg-zinc-100 text-zinc-950'
+                        : 'border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     {group}
@@ -135,10 +135,10 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             {query.trim() && !exactMatchExists && (
               <form
                 onSubmit={handleCreateCustom}
-                className="flex flex-wrap items-center justify-between gap-3 border-b border-lime-400/25 bg-lime-400/10 px-5 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-700 bg-zinc-800/80 px-5 py-3"
               >
-                <div className="flex items-center gap-2 text-xs text-lime-200">
-                  <Sparkles className="h-4 w-4 shrink-0 text-lime-400" />
+                <div className="flex items-center gap-2 text-xs text-zinc-200">
+                  <Sparkles className="h-4 w-4 shrink-0 text-zinc-300" />
                   <span>
                     Create custom:{' '}
                     <strong className="font-semibold text-white">&ldquo;{query.trim()}&rdquo;</strong>
@@ -149,7 +149,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                     <select
                       value={customMuscle}
                       onChange={(e) => setCustomMuscle(e.target.value)}
-                      className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200 focus:border-lime-400 focus:outline-none"
+                      className="rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200 focus:border-zinc-400 focus:outline-none"
                     >
                       {MUSCLE_GROUPS.map((g) => (
                         <option key={g} value={g}>
@@ -160,7 +160,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                   )}
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1 rounded-lg bg-lime-400 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-lime-300"
+                    className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Custom
@@ -172,9 +172,9 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             {/* Exercise List */}
             <div className="flex-1 space-y-1.5 overflow-y-auto p-4">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-slate-400">
-                  No catalog exercise matches &ldquo;{query}&rdquo;. Use the green{' '}
-                  <span className="font-semibold text-lime-300">Add Custom</span> bar above to add it!
+                <div className="py-10 text-center text-sm text-zinc-400">
+                  No catalog exercise matches &ldquo;{query}&rdquo;. Use the{' '}
+                  <span className="font-semibold text-zinc-200">Add Custom</span> bar above to add it!
                 </div>
               ) : (
                 filtered.map((item) => {
@@ -187,7 +187,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                       key={item.name}
                       type="button"
                       onClick={() => handlePick(item)}
-                      className="flex w-full items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/50 px-4 py-3 text-left transition hover:border-lime-400/40 hover:bg-slate-800/70"
+                      className="flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-left transition hover:border-zinc-600 hover:bg-zinc-800/70"
                     >
                       <div>
                         <p className="text-sm font-semibold text-white">{item.name}</p>
@@ -198,7 +198,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                             {item.muscleGroup}
                           </span>
                           {item.equipment && (
-                            <span className="text-[11px] text-slate-500">{item.equipment}</span>
+                            <span className="text-[11px] text-zinc-500">{item.equipment}</span>
                           )}
                         </div>
                       </div>
@@ -206,8 +206,8 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                       <span
                         className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                           added
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                            : 'bg-slate-800 text-slate-200 hover:bg-lime-400 hover:text-slate-950'
+                            ? 'bg-zinc-100 text-zinc-950'
+                            : 'border border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-100 hover:text-zinc-950'
                         }`}
                       >
                         {added ? (
@@ -229,11 +229,11 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end border-t border-slate-800/80 bg-slate-950/60 px-5 py-3">
+            <div className="flex items-center justify-end border-t border-zinc-800 bg-zinc-950/70 px-5 py-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-lime-400 px-5 py-2 text-xs font-bold text-slate-950 transition hover:bg-lime-300"
+                className="rounded-xl bg-zinc-100 px-5 py-2 text-xs font-bold text-zinc-950 transition hover:bg-white"
               >
                 Done Selecting
               </button>

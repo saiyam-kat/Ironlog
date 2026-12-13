@@ -108,25 +108,25 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-slate-800 bg-[#0D1320] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-800/90 pb-4">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime-400/15 text-lime-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-100">
                   <Activity className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-white">
                     Athlete Height & Weight Profile
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     Powers your relative strength (×BW), workout calorie burn & protein targets
                   </p>
                 </div>
@@ -134,14 +134,14 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-slate-800 bg-slate-900 p-2 text-slate-400 hover:text-white"
+                className="rounded-xl border border-zinc-800 bg-zinc-950 p-2 text-zinc-400 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {error && (
-              <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-200">
+              <div className="mt-4 rounded-xl border border-red-900/60 bg-red-950/40 px-3.5 py-2.5 text-xs font-medium text-red-200">
                 {error}
               </div>
             )}
@@ -150,16 +150,16 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
               {/* Height Input with CM / FT-IN Switch */}
               <div>
                 <div className="mb-1.5 flex items-center justify-between">
-                  <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                    <Ruler className="h-3.5 w-3.5 text-lime-400" />
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+                    <Ruler className="h-3.5 w-3.5 text-zinc-400" />
                     Height
                   </label>
-                  <div className="flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[11px] font-bold">
+                  <div className="flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5 text-[11px] font-bold">
                     <button
                       type="button"
                       onClick={() => switchHeightMode('cm')}
                       className={`rounded-md px-2 py-0.5 transition ${
-                        heightMode === 'cm' ? 'bg-lime-400 text-slate-950' : 'text-slate-400'
+                        heightMode === 'cm' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
                       }`}
                     >
                       CM
@@ -168,7 +168,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                       type="button"
                       onClick={() => switchHeightMode('ft')}
                       className={`rounded-md px-2 py-0.5 transition ${
-                        heightMode === 'ft' ? 'bg-lime-400 text-slate-950' : 'text-slate-400'
+                        heightMode === 'ft' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
                       }`}
                     >
                       FT / IN
@@ -187,9 +187,9 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                       value={heightCmInput}
                       onChange={(e) => setHeightCmInput(e.target.value)}
                       placeholder="178"
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950/80 py-2.5 pr-12 pl-4 font-mono text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-12 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
                     />
-                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs text-slate-500">
+                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs text-zinc-500">
                       cm
                     </span>
                   </div>
@@ -204,9 +204,9 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                         value={feetInput}
                         onChange={(e) => setFeetInput(e.target.value)}
                         placeholder="5"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-950/80 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-slate-500">
+                      <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-zinc-500">
                         ft
                       </span>
                     </div>
@@ -218,9 +218,9 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                         value={inchesInput}
                         onChange={(e) => setInchesInput(e.target.value)}
                         placeholder="10"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-950/80 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-slate-500">
+                      <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-zinc-500">
                         in
                       </span>
                     </div>
@@ -230,8 +230,8 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
 
               {/* Body Weight Input */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                  <Scale className="h-3.5 w-3.5 text-emerald-400" />
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+                  <Scale className="h-3.5 w-3.5 text-zinc-400" />
                   Current Body Weight ({unit.toUpperCase()})
                 </label>
                 <div className="relative">
@@ -244,46 +244,46 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                     value={weightInput}
                     onChange={(e) => setWeightInput(e.target.value)}
                     placeholder={unit === 'lbs' ? '165' : '75'}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950/80 py-2.5 pr-14 pl-4 font-mono text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-14 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
                   />
-                  <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs uppercase text-slate-500">
+                  <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs uppercase text-zinc-500">
                     {unit}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-zinc-500">
                   Every update is logged to your body weight history so you can track bulk/cut progress.
                 </p>
               </div>
 
               {/* Live Personalized Preview */}
               {preview && (
-                <div className="rounded-2xl border border-lime-400/20 bg-lime-400/5 p-4">
-                  <p className="text-[11px] font-bold tracking-wider text-lime-300 uppercase">
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
+                  <p className="text-[11px] font-bold tracking-wider text-zinc-300 uppercase">
                     Live Calculated Athlete Targets
                   </p>
                   <div className="mt-3 grid grid-cols-3 gap-2.5 text-center">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                      <p className="text-[10px] text-slate-400">BMI</p>
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5">
+                      <p className="text-[10px] text-zinc-400">BMI</p>
                       <p className="mt-0.5 font-mono text-sm font-bold text-white">{preview.bmi}</p>
-                      <p className="truncate text-[10px] text-emerald-300">{preview.bmiCategory}</p>
+                      <p className="truncate text-[10px] text-zinc-400">{preview.bmiCategory}</p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                      <p className="inline-flex items-center gap-1 text-[10px] text-slate-400">
-                        <Beef className="h-3 w-3 text-rose-400" /> Protein / Day
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5">
+                      <p className="inline-flex items-center gap-1 text-[10px] text-zinc-400">
+                        <Beef className="h-3 w-3 text-zinc-300" /> Protein / Day
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-bold text-white">
                         {preview.proteinTargetGrams.min}–{preview.proteinTargetGrams.max}g
                       </p>
-                      <p className="text-[10px] text-slate-400">Muscle growth</p>
+                      <p className="text-[10px] text-zinc-500">Muscle growth</p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                      <p className="inline-flex items-center gap-1 text-[10px] text-slate-400">
-                        <Flame className="h-3 w-3 text-amber-400" /> Maint. Kcal
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5">
+                      <p className="inline-flex items-center gap-1 text-[10px] text-zinc-400">
+                        <Flame className="h-3 w-3 text-zinc-300" /> Maint. Kcal
                       </p>
                       <p className="mt-0.5 font-mono text-sm font-bold text-white">
                         {preview.dailyCalories.maintenance}
                       </p>
-                      <p className="inline-flex items-center gap-0.5 text-[10px] text-cyan-300">
+                      <p className="inline-flex items-center gap-0.5 text-[10px] text-zinc-400">
                         <Droplets className="h-2.5 w-2.5" /> {preview.waterTargetLiters}L water
                       </p>
                     </div>
@@ -295,14 +295,14 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-300 hover:text-white"
+                  className="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-bold text-zinc-300 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-lime-400 to-emerald-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-lime-500/20 transition hover:brightness-105 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-white disabled:opacity-60"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>{saving ? 'Saving...' : 'Save Body Stats'}</span>

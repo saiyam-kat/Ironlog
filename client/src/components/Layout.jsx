@@ -50,22 +50,22 @@ export default function Layout() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#111113] text-zinc-100">
       <DatabaseStatusBanner />
       <BodyProfileModal open={bodyModalOpen} onClose={() => setBodyModalOpen(false)} />
 
       <div className="flex flex-1">
         {/* Desktop Sidebar */}
-        <aside className="hidden w-68 shrink-0 flex-col border-r border-slate-800/80 bg-[#0C121E]/85 backdrop-blur-xl lg:flex">
+        <aside className="hidden w-68 shrink-0 flex-col border-r border-zinc-800/90 bg-[#151518] lg:flex">
           <div className="flex items-center gap-3 px-6 py-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-lime-400 to-emerald-500 text-slate-950 shadow-lg shadow-lime-500/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-950">
               <Dumbbell className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
               <span className="font-display text-xl font-bold tracking-tight text-white">
-                IRON<span className="text-lime-400">LOG</span>
+                IRON<span className="text-zinc-400">LOG</span>
               </span>
-              <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+              <p className="text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
                 Gym Session OS
               </p>
             </div>
@@ -77,17 +77,14 @@ export default function Layout() {
               onClick={handleQuickWorkoutAction}
               className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl px-4 py-3 text-sm font-bold transition ${
                 session
-                  ? 'border border-lime-400/40 bg-lime-400/15 text-lime-300 hover:bg-lime-400/25'
-                  : 'bg-gradient-to-r from-lime-400 to-emerald-400 text-slate-950 shadow-lg shadow-lime-500/20 hover:brightness-105'
+                  ? 'border border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700'
+                  : 'bg-zinc-100 text-zinc-950 hover:bg-white'
               }`}
             >
               <span className="flex items-center gap-2">
                 {session ? (
                   <>
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-75" />
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime-400" />
-                    </span>
+                    <span className="inline-flex h-2 w-2 rounded-full bg-zinc-100" />
                     Resume Workout
                   </>
                 ) : (
@@ -98,7 +95,7 @@ export default function Layout() {
                 )}
               </span>
               {session && (
-                <span className="rounded-md bg-slate-950/60 px-2 py-0.5 font-mono text-xs tabular-nums text-lime-300">
+                <span className="rounded-md bg-zinc-950 px-2 py-0.5 font-mono text-xs tabular-nums text-zinc-200">
                   {formatDuration(elapsedSeconds)}
                 </span>
               )}
@@ -114,8 +111,8 @@ export default function Layout() {
                 className={({ isActive }) =>
                   `relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-slate-800/80 text-white shadow-sm'
-                      : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'
+                      ? 'bg-zinc-800/90 text-white'
+                      : 'text-zinc-400 hover:bg-zinc-800/40 hover:text-zinc-200'
                   }`
                 }
               >
@@ -124,13 +121,13 @@ export default function Layout() {
                     {isActive && (
                       <motion.span
                         layoutId="sidebar-active-indicator"
-                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-lime-400"
+                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-zinc-100"
                       />
                     )}
-                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-lime-400' : 'text-slate-400'}`} />
+                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-zinc-100' : 'text-zinc-500'}`} />
                     <span>{label}</span>
                     {to === '/workout' && session && (
-                      <span className="ml-auto rounded-full bg-lime-400/20 px-2 py-0.5 text-[11px] font-semibold text-lime-300">
+                      <span className="ml-auto rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-bold text-zinc-950">
                         LIVE
                       </span>
                     )}
@@ -141,21 +138,21 @@ export default function Layout() {
           </nav>
 
           {/* Bottom Preferences & User Card */}
-          <div className="space-y-2.5 border-t border-slate-800/80 p-4">
+          <div className="space-y-2.5 border-t border-zinc-800/90 p-4">
             <button
               type="button"
               onClick={() => setBodyModalOpen(true)}
               className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
                 hasBodyProfile
-                  ? 'border-slate-800 bg-slate-900/70 text-slate-200 hover:border-lime-400/40'
-                  : 'border-lime-400/40 bg-lime-400/10 text-lime-200 hover:bg-lime-400/20'
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'
+                  : 'border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700'
               }`}
             >
-              <span className="flex items-center gap-2">
-                <Ruler className="h-3.5 w-3.5 text-lime-400" />
+              <span className="flex items-center gap-2 text-zinc-400">
+                <Ruler className="h-3.5 w-3.5 text-zinc-300" />
                 Body Stats
               </span>
-              <span className="font-mono text-[11px] font-bold text-lime-300">
+              <span className="font-mono text-[11px] font-bold text-zinc-200">
                 {hasBodyProfile
                   ? `${user.heightCm}cm • ${bodyWeightInUnit}${unit}`
                   : '+ Add Height/Wt'}
@@ -165,23 +162,23 @@ export default function Layout() {
             <button
               type="button"
               onClick={toggleUnit}
-              className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-700"
+              className="flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-700"
             >
-              <span className="flex items-center gap-2 text-slate-400">
-                <Scale className="h-3.5 w-3.5 text-lime-400" />
+              <span className="flex items-center gap-2 text-zinc-400">
+                <Scale className="h-3.5 w-3.5 text-zinc-300" />
                 Weight Unit
               </span>
-              <span className="flex items-center rounded-lg bg-slate-950 p-0.5 font-mono text-[11px] font-bold">
+              <span className="flex items-center rounded-lg bg-zinc-950 p-0.5 font-mono text-[11px] font-bold">
                 <span
                   className={`rounded-md px-2 py-0.5 transition ${
-                    unit === 'kg' ? 'bg-lime-400 text-slate-950' : 'text-slate-400'
+                    unit === 'kg' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-500'
                   }`}
                 >
                   KG
                 </span>
                 <span
                   className={`rounded-md px-2 py-0.5 transition ${
-                    unit === 'lbs' ? 'bg-lime-400 text-slate-950' : 'text-slate-400'
+                    unit === 'lbs' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-500'
                   }`}
                 >
                   LBS
@@ -189,16 +186,16 @@ export default function Layout() {
               </span>
             </button>
 
-            <div className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/50 px-3 py-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{user?.name}</p>
-                <p className="truncate text-xs text-slate-400">{user?.email}</p>
+                <p className="truncate text-xs text-zinc-400">{user?.email}</p>
               </div>
               <button
                 type="button"
                 onClick={logout}
                 title="Log out"
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-300"
+                className="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -209,13 +206,13 @@ export default function Layout() {
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col pb-24 lg:pb-0">
           {/* Mobile Header */}
-          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/80 bg-[#090D16]/85 px-4 py-3 backdrop-blur-xl lg:hidden">
+          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-zinc-800 bg-[#141417]/95 px-4 py-3 backdrop-blur-md lg:hidden">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-lime-400 to-emerald-500 text-slate-950">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950">
                 <Dumbbell className="h-4 w-4 stroke-[2.5]" />
               </div>
               <span className="font-display text-lg font-bold tracking-tight text-white">
-                IRON<span className="text-lime-400">LOG</span>
+                IRON<span className="text-zinc-400">LOG</span>
               </span>
             </div>
 
@@ -223,21 +220,21 @@ export default function Layout() {
               <button
                 type="button"
                 onClick={() => setBodyModalOpen(true)}
-                className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-xs font-semibold text-slate-200"
+                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs font-semibold text-zinc-200"
               >
                 {hasBodyProfile ? `${bodyWeightInUnit}${unit}` : '+Stats'}
               </button>
               <button
                 type="button"
                 onClick={toggleUnit}
-                className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold uppercase text-lime-300"
+                className="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs font-bold uppercase text-zinc-200"
               >
                 {unit}
               </button>
               <button
                 type="button"
                 onClick={logout}
-                className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:text-rose-300"
+                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-zinc-100"
                 title="Log out"
               >
                 <LogOut className="h-4 w-4" />
@@ -247,15 +244,15 @@ export default function Layout() {
 
           {/* Floating Resume Banner when an active session is running and user is browsing other tabs */}
           {session && !isOnWorkoutPage && (
-            <div className="border-b border-lime-500/30 bg-lime-500/10 px-4 py-2.5 backdrop-blur-md">
+            <div className="border-b border-zinc-800 bg-zinc-900 px-4 py-2.5">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <Activity className="h-4 w-4 shrink-0 animate-pulse text-lime-400" />
+                  <Activity className="h-4 w-4 shrink-0 text-zinc-200" />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-lime-200 sm:text-sm">
+                    <p className="truncate text-xs font-bold text-zinc-100 sm:text-sm">
                       {session.title}
                     </p>
-                    <p className="text-[11px] text-lime-300/80">
+                    <p className="text-[11px] text-zinc-400">
                       {liveStats.exerciseCount} exercises • {liveStats.completedSets}/{liveStats.totalSets}{' '}
                       sets • {liveStats.totalVolume.toLocaleString()} {unit}
                     </p>
@@ -264,7 +261,7 @@ export default function Layout() {
                 <button
                   type="button"
                   onClick={() => navigate('/workout')}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-lime-400 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-lime-300"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
                 >
                   <Clock className="h-3.5 w-3.5" />
                   <span className="font-mono tabular-nums">{formatDuration(elapsedSeconds)}</span>
@@ -281,7 +278,7 @@ export default function Layout() {
       </div>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="fixed right-0 bottom-0 left-0 z-40 border-t border-slate-800/90 bg-[#0B101B]/95 px-2 py-1.5 backdrop-blur-xl lg:hidden">
+      <nav className="fixed right-0 bottom-0 left-0 z-40 border-t border-zinc-800 bg-[#141417]/95 px-2 py-1.5 backdrop-blur-md lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
@@ -290,14 +287,14 @@ export default function Layout() {
               end={end}
               className={({ isActive }) =>
                 `relative flex flex-col items-center justify-center rounded-xl py-1.5 text-[11px] font-medium transition ${
-                  isActive ? 'text-lime-400' : 'text-slate-400 hover:text-slate-200'
+                  isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
                 }`
               }
             >
               <div className="relative">
                 <Icon className="h-5 w-5" />
                 {to === '/workout' && session && (
-                  <span className="absolute -top-0.5 -right-1.5 h-2 w-2 rounded-full bg-lime-400" />
+                  <span className="absolute -top-0.5 -right-1.5 h-2 w-2 rounded-full bg-zinc-100" />
                 )}
               </div>
               <span className="mt-0.5 truncate">{label.split(' ')[0]}</span>

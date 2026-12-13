@@ -105,9 +105,9 @@ export function estimateClientWorkoutCalories({
 }
 
 export const TIER_BADGE_STYLES = {
-  Beginner: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-  Novice: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  Intermediate: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  Advanced: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-  Elite: 'bg-amber-400/20 text-amber-300 border-amber-400/40'
+  Beginner: 'bg-zinc-900 text-zinc-400 border-zinc-700',
+  Novice: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+  Intermediate: 'bg-zinc-800 text-zinc-100 border-zinc-600',
+  Advanced: 'bg-zinc-200 text-zinc-900 border-zinc-300',
+  Elite: 'bg-white text-zinc-950 border-white'
 };

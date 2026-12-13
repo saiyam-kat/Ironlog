@@ -75,32 +75,32 @@ export default function HistoryPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Workout Logbook</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Search, inspect, edit, or repeat any of your recorded gym sessions
           </p>
         </div>
-        <div className="text-xs font-medium text-slate-400">
+        <div className="text-xs font-medium text-zinc-400">
           Showing <strong className="text-white">{workouts.length}</strong> recorded{' '}
           {workouts.length === 1 ? 'session' : 'sessions'}
         </div>
       </div>
 
       {/* Search & Muscle Filter Bar */}
-      <div className="space-y-3 rounded-2xl border border-slate-800/90 bg-[#0D1320]/85 p-4">
+      <div className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search sessions by workout name, note, or exercise (e.g., Bench Press, Squat)..."
-            className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-slate-500 focus:border-lime-400 focus:outline-none"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
             >
               <X className="h-4 w-4" />
             </button>
@@ -115,8 +115,8 @@ export default function HistoryPage() {
               onClick={() => setMuscleGroup(group)}
               className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                 muscleGroup === group
-                  ? 'bg-lime-400 text-slate-950'
-                  : 'border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200'
+                  ? 'bg-zinc-100 text-zinc-950'
+                  : 'border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200'
               }`}
             >
               {group}
@@ -131,15 +131,15 @@ export default function HistoryPage() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-32 animate-pulse rounded-2xl border border-slate-800/70 bg-slate-900/40"
+              className="h-32 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900/60"
             />
           ))}
         </div>
       ) : workouts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-800 bg-slate-900/30 px-6 py-16 text-center">
-          <Dumbbell className="h-10 w-10 text-slate-600" />
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/40 px-6 py-16 text-center">
+          <Dumbbell className="h-10 w-10 text-zinc-600" />
           <h3 className="mt-3 font-display text-lg font-bold text-white">No Matching Sessions Found</h3>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-zinc-400">
             {query || muscleGroup !== 'All'
               ? 'Try clearing your search or muscle group filter.'
               : 'Record your first gym session to build your training logbook!'}
@@ -154,7 +154,7 @@ export default function HistoryPage() {
               <motion.div
                 key={w._id}
                 layout
-                className="overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0D1320]/90 shadow-md"
+                className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900"
               >
                 {/* Summary Row */}
                 <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
@@ -162,9 +162,9 @@ export default function HistoryPage() {
                     onClick={() => toggleExpand(w._id)}
                     className="min-w-0 flex-1 cursor-pointer space-y-1.5"
                   >
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-slate-300">
-                        <Calendar className="h-3.5 w-3.5 text-lime-400" />
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-zinc-300">
+                        <Calendar className="h-3.5 w-3.5 text-zinc-400" />
                         {new Date(w.date).toLocaleDateString('en-US', {
                           weekday: 'short',
                           month: 'short',
@@ -173,7 +173,7 @@ export default function HistoryPage() {
                         })}
                       </span>
                       {w.durationSeconds > 0 && (
-                        <span className="inline-flex items-center gap-1 text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-zinc-400">
                           • <Clock className="h-3 w-3" /> {formatDuration(w.durationSeconds)}
                         </span>
                       )}
@@ -187,13 +187,13 @@ export default function HistoryPage() {
                                 bodyWeightKg: w.bodyWeightSnapshotKg || user?.bodyWeightKg
                               });
                         return kcal > 0 ? (
-                          <span className="inline-flex items-center gap-1 text-orange-300">
-                            • <Flame className="h-3 w-3 text-orange-400" /> ~{kcal} kcal
+                          <span className="inline-flex items-center gap-1 text-zinc-300">
+                            • <Flame className="h-3 w-3 text-zinc-400" /> ~{kcal} kcal
                           </span>
                         ) : null;
                       })()}
                       {w.prCount > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950">
                           <Trophy className="h-3 w-3" />
                           {w.prCount} PR{w.prCount > 1 ? 's' : ''}
                         </span>
@@ -203,7 +203,7 @@ export default function HistoryPage() {
                     <h3 className="font-display text-xl font-bold text-white">{w.title}</h3>
 
                     {w.sessionNotes && (
-                      <p className="text-xs italic text-slate-400">&ldquo;{w.sessionNotes}&rdquo;</p>
+                      <p className="text-xs italic text-zinc-400">&ldquo;{w.sessionNotes}&rdquo;</p>
                     )}
 
                     <div className="flex flex-wrap gap-1.5 pt-1">
@@ -225,9 +225,9 @@ export default function HistoryPage() {
                     <div className="text-left sm:text-right">
                       <p className="font-mono text-lg font-bold tabular-nums text-white">
                         {Number(w.totalVolume || 0).toLocaleString()}{' '}
-                        <span className="text-xs font-normal text-slate-400">{unit}</span>
+                        <span className="text-xs font-normal text-zinc-400">{unit}</span>
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-zinc-400">
                         {w.totalSets} working {w.totalSets === 1 ? 'set' : 'sets'} •{' '}
                         {w.exercises?.length || 0} exercises
                         {bodyWeightInUnit > 0 && w.totalVolume > 0
@@ -243,7 +243,7 @@ export default function HistoryPage() {
                           startRepeatWorkout(w);
                           navigate('/workout');
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-lime-300 transition hover:border-lime-400/50 hover:bg-lime-400/10"
+                        className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-100 hover:text-zinc-950"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         Repeat
@@ -256,7 +256,7 @@ export default function HistoryPage() {
                           navigate('/workout');
                         }}
                         title="Edit session"
-                        className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-300 transition hover:border-slate-700 hover:text-white"
+                        className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 transition hover:border-zinc-700 hover:text-white"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                       </button>
@@ -266,14 +266,14 @@ export default function HistoryPage() {
                           <button
                             type="button"
                             onClick={() => handleDelete(w._id)}
-                            className="rounded-lg bg-rose-500 px-2 py-1 text-xs font-bold text-white"
+                            className="rounded-lg bg-red-900 px-2 py-1 text-xs font-bold text-white hover:bg-red-800"
                           >
                             Confirm
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300"
+                            className="rounded-lg border border-zinc-700 px-2 py-1 text-xs text-zinc-300"
                           >
                             No
                           </button>
@@ -283,7 +283,7 @@ export default function HistoryPage() {
                           type="button"
                           onClick={() => setConfirmDeleteId(w._id)}
                           title="Delete session"
-                          className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300"
+                          className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-400 transition hover:border-red-900 hover:text-red-300"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -292,7 +292,7 @@ export default function HistoryPage() {
                       <button
                         type="button"
                         onClick={() => toggleExpand(w._id)}
-                        className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-300 hover:text-white"
+                        className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:text-white"
                       >
                         {expanded ? (
                           <ChevronUp className="h-4 w-4" />
@@ -311,13 +311,13 @@ export default function HistoryPage() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="border-t border-slate-800/80 bg-slate-950/50 px-5 py-4"
+                      className="border-t border-zinc-800 bg-zinc-950/60 px-5 py-4"
                     >
                       <div className="grid gap-4 md:grid-cols-2">
                         {(w.exercises || []).map((ex, exIdx) => (
                           <div
                             key={`${ex.name}-${exIdx}`}
-                            className="rounded-xl border border-slate-800/80 bg-slate-900/50 p-3.5"
+                            className="rounded-xl border border-zinc-800 bg-zinc-900 p-3.5"
                           >
                             <div className="flex items-center justify-between">
                               <h4 className="text-sm font-bold text-white">{ex.name}</h4>
@@ -331,32 +331,32 @@ export default function HistoryPage() {
                             </div>
 
                             {ex.notes && (
-                              <p className="mt-1 text-xs text-slate-400">Note: {ex.notes}</p>
+                              <p className="mt-1 text-xs text-zinc-400">Note: {ex.notes}</p>
                             )}
 
                             <div className="mt-2.5 space-y-1.5">
                               {(ex.sets || []).map((s, sIdx) => (
                                 <div
                                   key={sIdx}
-                                  className="flex items-center justify-between rounded-lg bg-slate-950/70 px-2.5 py-1.5 font-mono text-xs"
+                                  className="flex items-center justify-between rounded-lg bg-zinc-950 px-2.5 py-1.5 font-mono text-xs"
                                 >
                                   <span className="flex items-center gap-2">
                                     <span
                                       className={`inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold ${
                                         s.isWarmup
-                                          ? 'bg-amber-500/20 text-amber-300'
-                                          : 'bg-slate-800 text-slate-300'
+                                          ? 'border border-zinc-600 bg-zinc-800 text-zinc-300'
+                                          : 'bg-zinc-800 text-zinc-200'
                                       }`}
                                     >
                                       {s.isWarmup ? 'W' : s.setNumber || sIdx + 1}
                                     </span>
-                                    <span className="text-slate-200">
+                                    <span className="text-zinc-200">
                                       {s.weight} {unit} × {s.reps} reps
                                     </span>
                                   </span>
 
                                   {s.isPR && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-amber-400/20 px-1.5 py-0.5 font-sans text-[10px] font-bold text-amber-300">
+                                    <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-950">
                                       <Trophy className="h-2.5 w-2.5" />
                                       PR
                                     </span>
