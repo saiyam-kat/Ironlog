@@ -9,6 +9,8 @@
 ![Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel&logoColor=white)
 ![Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=black)
 
+**Live Application**: [https://ironlog-psi-ruby.vercel.app](https://ironlog-psi-ruby.vercel.app)
+
 **IronLog** is a dynamic, mobile-first and desktop-responsive gym workout logbook & athlete analytics platform built with **React**, **Express**, and **MongoDB**. Athletes can register with their height and body weight, record exercises, sets, reps, and weights live on the gym floor, automatically unlock **Personal Record (PR)** badges, and track personalized strength ratios, calorie expenditure, and macro targets over time.
 
 ---
