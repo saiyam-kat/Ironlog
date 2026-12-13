@@ -1,0 +1,17 @@
+{
+  "name": "ironlog-gym-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack React + Express + MongoDB Atlas Gym Session & Exercise Tracker",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "npx concurrently -n SERVER,CLIENT -c emerald,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
