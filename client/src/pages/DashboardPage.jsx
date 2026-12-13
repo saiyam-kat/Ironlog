@@ -104,14 +104,14 @@ export default function DashboardPage() {
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-200">
-              <Sparkles className="h-3.5 w-3.5 text-zinc-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#DC2626]/40 bg-[#DC2626]/10 px-3 py-1 text-xs font-semibold text-red-200">
+              <Sparkles className="h-3.5 w-3.5 text-[#DC2626]" />
               {kpis.activeStreakWeeks > 0
                 ? `${kpis.activeStreakWeeks}-Week Training Streak Active`
                 : 'Ready to crush today’s session'}
             </div>
             <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
-              Welcome back, <span className="text-zinc-300">{firstName}</span>
+              Welcome back, <span className="text-[#DC2626]">{firstName}</span>
             </h1>
             <p className="max-w-xl text-sm text-zinc-400">
               Record every exercise, set, and rep as you train. Your personal records and volume charts update
@@ -124,7 +124,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/workout')}
-                className="inline-flex items-center gap-2.5 rounded-2xl bg-zinc-100 px-6 py-3.5 text-sm font-bold text-zinc-950 transition hover:bg-white"
+                className="inline-flex items-center gap-2.5 rounded-2xl bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#B91C1C]"
               >
                 <Activity className="h-4 w-4" />
                 <span>Resume Workout ({formatDuration(elapsedSeconds)})</span>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
                     startBlankWorkout();
                     navigate('/workout');
                   }}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-zinc-100 px-6 py-3.5 text-sm font-bold text-zinc-950 transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#DC2626] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#B91C1C]"
                 >
                   <Play className="h-4 w-4 fill-current" />
                   <span>Start New Session</span>
@@ -199,7 +199,7 @@ export default function DashboardPage() {
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-zinc-400">{label}</span>
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DC2626]/30 bg-[#DC2626]/10 text-[#DC2626]">
                 <Icon className="h-4.5 w-4.5" />
               </div>
             </div>
@@ -213,9 +213,9 @@ export default function DashboardPage() {
 
       {/* Athlete Height, Weight & Daily Fueling Card */}
       {!hasBodyProfile ? (
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-700 bg-zinc-900 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#DC2626]/40 bg-zinc-900 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-100">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DC2626]/35 bg-[#DC2626]/15 text-[#DC2626]">
               <Scale className="h-5 w-5" />
             </div>
             <div>
@@ -231,7 +231,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setBodyModalOpen(true)}
-            className="shrink-0 rounded-xl bg-zinc-100 px-4 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
+            className="shrink-0 rounded-xl bg-[#DC2626] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#B91C1C]"
           >
             Enter Height & Weight
           </button>
@@ -241,7 +241,7 @@ export default function DashboardPage() {
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-200">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DC2626]/30 bg-[#DC2626]/10 text-[#DC2626]">
                   <Activity className="h-4.5 w-4.5" />
                 </div>
                 <div>
@@ -340,7 +340,7 @@ export default function DashboardPage() {
           <h2 className="font-display text-lg font-bold text-white">One-Tap Split Starters</h2>
           <Link
             to="/workout"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-white"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-red-400 hover:text-red-300"
           >
             Open Logger <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -359,10 +359,10 @@ export default function DashboardPage() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="rounded-md border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[11px] font-bold text-zinc-200">
+                  <span className="rounded-md border border-[#DC2626]/35 bg-[#DC2626]/15 px-2 py-0.5 text-[11px] font-bold text-red-300">
                     {tpl.tag}
                   </span>
-                  <Play className="h-3.5 w-3.5 text-zinc-400 transition group-hover:text-white" />
+                  <Play className="h-3.5 w-3.5 text-zinc-400 transition group-hover:text-[#DC2626]" />
                 </div>
                 <p className="mt-2.5 font-display text-sm font-bold text-white">{tpl.title}</p>
               </div>
@@ -385,7 +385,7 @@ export default function DashboardPage() {
             </div>
             <Link
               to="/analytics"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-white"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-red-400 hover:text-red-300"
             >
               Full Analytics <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -421,10 +421,10 @@ export default function DashboardPage() {
                   <Area
                     type="monotone"
                     dataKey="volume"
-                    stroke="#e4e4e7"
-                    strokeWidth={2}
-                    fill="#27272a"
-                    fillOpacity={0.65}
+                    stroke="#DC2626"
+                    strokeWidth={2.5}
+                    fill="#DC2626"
+                    fillOpacity={0.14}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -443,12 +443,12 @@ export default function DashboardPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Trophy className="h-4.5 w-4.5 text-zinc-200" />
+              <Trophy className="h-4.5 w-4.5 text-[#DC2626]" />
               <h2 className="font-display text-lg font-bold text-white">Recent PR Trophy Feed</h2>
             </div>
             <Link
               to="/analytics"
-              className="text-xs font-semibold text-zinc-300 hover:text-white"
+              className="text-xs font-semibold text-red-400 hover:text-red-300"
             >
               PR Board
             </Link>
@@ -459,7 +459,7 @@ export default function DashboardPage() {
               {analytics.recentPRFeed.slice(0, 5).map((pr, idx) => (
                 <div
                   key={`${pr.sessionId}-${pr.exerciseName}-${idx}`}
-                  className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#DC2626]/25 bg-zinc-950 px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">{pr.exerciseName}</p>
@@ -472,7 +472,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <div className="ml-3 shrink-0 text-right font-mono">
-                    <p className="text-xs font-bold text-zinc-100">
+                    <p className="text-xs font-bold text-red-400">
                       {pr.weight} {unit} × {pr.reps}
                     </p>
                     <p className="text-[10px] text-zinc-500">1RM ~{pr.est1RM}</p>
@@ -497,7 +497,7 @@ export default function DashboardPage() {
           <h2 className="font-display text-lg font-bold text-white">Recent Gym Sessions</h2>
           <Link
             to="/history"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-white"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-red-400 hover:text-red-300"
           >
             View All Sessions <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -528,7 +528,7 @@ export default function DashboardPage() {
                       })}
                     </span>
                     {w.prCount > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-bold text-zinc-950">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2 py-0.5 text-[11px] font-bold text-white">
                         <Trophy className="h-3 w-3" />
                         {w.prCount} PR{w.prCount > 1 ? 's' : ''}
                       </span>
@@ -569,7 +569,7 @@ export default function DashboardPage() {
                       startRepeatWorkout(w);
                       navigate('/workout');
                     }}
-                    className="inline-flex items-center gap-1 font-semibold text-zinc-200 hover:text-white"
+                    className="inline-flex items-center gap-1 font-semibold text-red-400 hover:text-red-300"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Repeat

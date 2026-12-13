@@ -108,6 +108,6 @@ export const TIER_BADGE_STYLES = {
   Beginner: 'bg-zinc-900 text-zinc-400 border-zinc-700',
   Novice: 'bg-zinc-800 text-zinc-300 border-zinc-700',
   Intermediate: 'bg-zinc-800 text-zinc-100 border-zinc-600',
-  Advanced: 'bg-zinc-200 text-zinc-900 border-zinc-300',
-  Elite: 'bg-white text-zinc-950 border-white'
+  Advanced: 'bg-[#DC2626]/15 text-red-400 border-[#DC2626]/40',
+  Elite: 'bg-[#DC2626] text-white border-[#DC2626]'
 };

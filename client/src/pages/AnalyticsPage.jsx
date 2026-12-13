@@ -109,7 +109,7 @@ export default function AnalyticsPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 lg:col-span-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-zinc-200" />
+              <BarChart3 className="h-5 w-5 text-[#DC2626]" />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">Training Volume</h2>
                 <p className="text-xs text-zinc-400">Total weight × reps across workouts</p>
@@ -122,7 +122,7 @@ export default function AnalyticsPage() {
                 onClick={() => setVolumeView('sessions')}
                 className={`rounded-lg px-2.5 py-1 transition ${
                   volumeView === 'sessions'
-                    ? 'bg-zinc-100 text-zinc-950'
+                    ? 'bg-[#DC2626] text-white'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -133,7 +133,7 @@ export default function AnalyticsPage() {
                 onClick={() => setVolumeView('weekly')}
                 className={`rounded-lg px-2.5 py-1 transition ${
                   volumeView === 'weekly'
-                    ? 'bg-zinc-100 text-zinc-950'
+                    ? 'bg-[#DC2626] text-white'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -178,7 +178,7 @@ export default function AnalyticsPage() {
                     }}
                     formatter={(val) => [`${Number(val).toLocaleString()} ${unit}`, 'Volume']}
                   />
-                  <Bar dataKey="volume" fill="#d4d4d8" radius={[6, 6, 0, 0]} maxBarSize={42} />
+                  <Bar dataKey="volume" fill="#DC2626" radius={[6, 6, 0, 0]} maxBarSize={42} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -196,7 +196,7 @@ export default function AnalyticsPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 lg:col-span-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-zinc-200" />
+              <TrendingUp className="h-5 w-5 text-[#DC2626]" />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">Strength Progression</h2>
                 <p className="text-xs text-zinc-400">Top Set Weight & Estimated 1RM over time</p>
@@ -207,7 +207,7 @@ export default function AnalyticsPage() {
               <select
                 value={selectedExerciseKey}
                 onChange={(e) => setSelectedExerciseKey(e.target.value)}
-                className="max-w-[220px] rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-zinc-400 focus:outline-none"
+                className="max-w-[220px] rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-[#DC2626] focus:outline-none"
               >
                 {data.exerciseCatalogStats.map((item) => (
                   <option key={item.key} value={item.key}>
@@ -229,7 +229,7 @@ export default function AnalyticsPage() {
               <span className="text-zinc-700">•</span>
               <span className="text-zinc-400">
                 Best Est. 1RM:{' '}
-                <strong className="font-mono text-zinc-100">
+                <strong className="font-mono text-red-400">
                   {selectedExerciseMeta.best1RM} {unit}
                 </strong>
               </span>
@@ -279,17 +279,17 @@ export default function AnalyticsPage() {
                   <Line
                     type="monotone"
                     dataKey="best1RM"
-                    stroke="#f4f4f5"
+                    stroke="#DC2626"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: '#f4f4f5' }}
+                    dot={{ r: 4, fill: '#DC2626' }}
                     activeDot={{ r: 6 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="maxWeight"
-                    stroke="#71717a"
+                    stroke="#a1a1aa"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: '#71717a' }}
+                    dot={{ r: 4, fill: '#a1a1aa' }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
@@ -311,7 +311,7 @@ export default function AnalyticsPage() {
         {/* Muscle Split */}
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 lg:col-span-5">
           <div className="mb-4 flex items-center gap-2">
-            <Layers className="h-5 w-5 text-zinc-200" />
+            <Layers className="h-5 w-5 text-[#DC2626]" />
             <div>
               <h2 className="font-display text-lg font-bold text-white">Muscle Group Split</h2>
               <p className="text-xs text-zinc-400">Distribution of completed working sets</p>
@@ -330,7 +330,7 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                     <div
-                      className="h-full rounded-full bg-zinc-200 transition-all duration-500"
+                      className="h-full rounded-full bg-[#DC2626] transition-all duration-500"
                       style={{ width: `${Math.max(4, m.percentage)}%` }}
                     />
                   </div>
@@ -349,7 +349,7 @@ export default function AnalyticsPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Trophy className="h-5 w-5 text-zinc-200" />
+              <Trophy className="h-5 w-5 text-[#DC2626]" />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
                   Personal Records & Relative Strength (×BW)
@@ -365,14 +365,14 @@ export default function AnalyticsPage() {
               <button
                 type="button"
                 onClick={() => setBodyModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950 hover:bg-white"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#DC2626] px-3 py-1 text-xs font-bold text-white hover:bg-[#B91C1C]"
               >
                 <Scale className="h-3.5 w-3.5" />
                 Set Height & Weight
               </button>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-200">
-                <Award className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#DC2626]/40 bg-[#DC2626]/15 px-2.5 py-1 text-xs font-bold text-red-300">
+                <Award className="h-3.5 w-3.5 text-[#DC2626]" />
                 {data?.personalRecords?.length || 0} Exercises
               </span>
             )}
@@ -415,7 +415,7 @@ export default function AnalyticsPage() {
                         <td className="py-3 pr-3 font-mono font-bold text-zinc-200">
                           {pr.maxWeight} {unit} × {pr.maxWeightReps}
                         </td>
-                        <td className="py-3 pr-3 font-mono font-bold text-white">
+                        <td className="py-3 pr-3 font-mono font-bold text-red-400">
                           {pr.best1RM} {unit}
                         </td>
                         <td className="py-3 text-right">
@@ -462,7 +462,7 @@ export default function AnalyticsPage() {
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Scale className="h-5 w-5 text-zinc-200" />
+            <Scale className="h-5 w-5 text-[#DC2626]" />
             <div>
               <h2 className="font-display text-lg font-bold text-white">Body Weight Log & Trend</h2>
               <p className="text-xs text-zinc-400">
@@ -474,7 +474,7 @@ export default function AnalyticsPage() {
           <button
             type="button"
             onClick={() => setBodyModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-100 hover:text-zinc-950"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-[#DC2626] hover:bg-[#DC2626] hover:text-white"
           >
             <Edit3 className="h-3.5 w-3.5" />
             Log / Update Weight
@@ -512,9 +512,9 @@ export default function AnalyticsPage() {
                 <Line
                   type="monotone"
                   dataKey="weightInUnit"
-                  stroke="#e4e4e7"
+                  stroke="#DC2626"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#e4e4e7' }}
+                  dot={{ r: 4, fill: '#DC2626' }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>

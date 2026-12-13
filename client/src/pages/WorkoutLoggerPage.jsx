@@ -94,8 +94,8 @@ export default function WorkoutLoggerPage() {
 
         <div className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
           <div className="max-w-2xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-200">
-              <Flame className="h-3.5 w-3.5 text-zinc-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DC2626]/40 bg-[#DC2626]/10 px-3 py-1 text-xs font-semibold text-red-200">
+              <Flame className="h-3.5 w-3.5 text-[#DC2626]" />
               Ready to Train
             </span>
             <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">
@@ -119,11 +119,11 @@ export default function WorkoutLoggerPage() {
                 value={customStartTitle}
                 onChange={(e) => setCustomStartTitle(e.target.value)}
                 placeholder="Optional session title (e.g., Chest & Back Hypertrophy)..."
-                className="flex-1 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                className="flex-1 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-100 px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-white"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#B91C1C]"
               >
                 <Play className="h-4 w-4 fill-current" />
                 Start Blank Session
@@ -149,7 +149,7 @@ export default function WorkoutLoggerPage() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-100">
+                    <span className="rounded-lg border border-[#DC2626]/35 bg-[#DC2626]/15 px-2.5 py-1 text-xs font-bold text-red-300">
                       {tpl.tag}
                     </span>
                     <span className="text-xs text-zinc-400">{tpl.exercises.length} exercises</span>
@@ -170,7 +170,7 @@ export default function WorkoutLoggerPage() {
                 <button
                   type="button"
                   onClick={() => startTemplateWorkout(tpl)}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 py-2.5 text-xs font-bold text-zinc-100 transition hover:bg-zinc-100 hover:text-zinc-950"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 py-2.5 text-xs font-bold text-zinc-100 transition hover:border-[#DC2626] hover:bg-[#DC2626] hover:text-white"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   Launch {tpl.tag} Session
@@ -207,8 +207,8 @@ export default function WorkoutLoggerPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-zinc-950 uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" />
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
                 {session.editingWorkoutId ? 'Editing Saved Session' : 'Live Session'}
               </span>
               <button
@@ -285,7 +285,7 @@ export default function WorkoutLoggerPage() {
               type="button"
               disabled={saving}
               onClick={handleFinishSession}
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-white disabled:opacity-60 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#B91C1C] disabled:opacity-60 sm:text-sm"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? 'Saving...' : session.editingWorkoutId ? 'Update Session' : 'Finish Workout'}</span>
@@ -374,7 +374,7 @@ export default function WorkoutLoggerPage() {
               value={session.sessionNotes}
               onChange={(e) => updateMeta({ sessionNotes: e.target.value })}
               placeholder="Write general workout notes (e.g., sleep quality, pre-workout, energy level, gym cues)..."
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
             />
           </div>
         )}
@@ -389,7 +389,7 @@ export default function WorkoutLoggerPage() {
       {/* Exercise Cards Stack */}
       {session.exercises.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/40 px-6 py-16 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-zinc-700 bg-zinc-800 text-zinc-100">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DC2626]/35 bg-[#DC2626]/15 text-[#DC2626]">
             <Dumbbell className="h-7 w-7" />
           </div>
           <h3 className="mt-4 font-display text-xl font-bold text-white">
@@ -402,7 +402,7 @@ export default function WorkoutLoggerPage() {
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-white"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#DC2626] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#B91C1C]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             Add Exercise
@@ -429,7 +429,7 @@ export default function WorkoutLoggerPage() {
                   {/* Exercise Card Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-950/60 px-4 py-3.5 sm:px-5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 font-mono text-xs font-bold text-zinc-100">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#DC2626]/40 bg-[#DC2626]/15 font-mono text-xs font-bold text-red-300">
                         {exIndex + 1}
                       </span>
                       <div>
@@ -445,7 +445,7 @@ export default function WorkoutLoggerPage() {
                         </div>
                         {prevInfo?.bestWeight > 0 && (
                           <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-400">
-                            <Trophy className="h-3 w-3 text-zinc-300" />
+                            <Trophy className="h-3 w-3 text-[#DC2626]" />
                             <span>
                               All-Time Best: {prevInfo.bestWeight} {unit} × {prevInfo.bestWeightReps} (Est.
                               1RM {prevInfo.best1RM} {unit}
@@ -467,7 +467,7 @@ export default function WorkoutLoggerPage() {
                         title="Add exercise note"
                         className={`rounded-lg p-1.5 text-xs transition ${
                           notesOpen
-                            ? 'bg-zinc-100 text-zinc-950'
+                            ? 'bg-[#DC2626] text-white'
                             : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
                         }`}
                       >
@@ -510,7 +510,7 @@ export default function WorkoutLoggerPage() {
                         value={exercise.notes}
                         onChange={(e) => updateExerciseNotes(exercise.id, e.target.value)}
                         placeholder="Exercise note (e.g., bench angle 30°, pause 1s at bottom, grip width)..."
-                        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                       />
                     </div>
                   )}
@@ -534,7 +534,7 @@ export default function WorkoutLoggerPage() {
                             key={set.id}
                             className={`grid grid-cols-12 items-center gap-2 rounded-xl border px-2 py-2 transition ${
                               set.completed
-                                ? 'border-zinc-600 bg-zinc-800/85'
+                                ? 'border-[#DC2626]/40 bg-[#DC2626]/[0.08]'
                                 : 'border-zinc-800 bg-zinc-950/70 hover:border-zinc-700'
                             }`}
                           >
@@ -550,7 +550,7 @@ export default function WorkoutLoggerPage() {
                                   set.isWarmup
                                     ? 'border border-zinc-500 bg-zinc-800 text-zinc-200'
                                     : set.completed
-                                      ? 'bg-zinc-100 text-zinc-950'
+                                      ? 'bg-[#DC2626] text-white'
                                       : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'
                                 }`}
                               >
@@ -598,7 +598,7 @@ export default function WorkoutLoggerPage() {
                                   updateSet(exercise.id, set.id, { weight: e.target.value })
                                 }
                                 placeholder="0"
-                                className="h-8 w-full max-w-[92px] rounded-lg border border-zinc-800 bg-zinc-900 px-2 text-center font-mono text-sm font-bold tabular-nums text-white placeholder-zinc-600 focus:border-zinc-400 focus:outline-none"
+                                className="h-8 w-full max-w-[92px] rounded-lg border border-zinc-800 bg-zinc-900 px-2 text-center font-mono text-sm font-bold tabular-nums text-white placeholder-zinc-600 focus:border-[#DC2626] focus:outline-none"
                               />
                               <button
                                 type="button"
@@ -620,7 +620,7 @@ export default function WorkoutLoggerPage() {
                                   updateSet(exercise.id, set.id, { reps: e.target.value })
                                 }
                                 placeholder="0"
-                                className="h-8 w-full max-w-[72px] rounded-lg border border-zinc-800 bg-zinc-900 px-2 text-center font-mono text-sm font-bold tabular-nums text-white placeholder-zinc-600 focus:border-zinc-400 focus:outline-none"
+                                className="h-8 w-full max-w-[72px] rounded-lg border border-zinc-800 bg-zinc-900 px-2 text-center font-mono text-sm font-bold tabular-nums text-white placeholder-zinc-600 focus:border-[#DC2626] focus:outline-none"
                               />
                             </div>
 
@@ -631,8 +631,8 @@ export default function WorkoutLoggerPage() {
                                 onClick={() => toggleSetCompleted(exercise.id, set.id)}
                                 className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
                                   set.completed
-                                    ? 'bg-zinc-100 text-zinc-950'
-                                    : 'border border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-zinc-500 hover:text-white'
+                                    ? 'bg-[#DC2626] text-white'
+                                    : 'border border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-[#DC2626]/60 hover:text-white'
                                 }`}
                                 title={set.completed ? 'Completed' : 'Mark set done'}
                               >
@@ -660,9 +660,9 @@ export default function WorkoutLoggerPage() {
                       <button
                         type="button"
                         onClick={() => addSet(exercise.id)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-600 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-[#DC2626]/60 hover:text-white"
                       >
-                        <Plus className="h-3.5 w-3.5 text-zinc-300" />
+                        <Plus className="h-3.5 w-3.5 text-[#DC2626]" />
                         Add Set
                       </button>
 
@@ -680,7 +680,7 @@ export default function WorkoutLoggerPage() {
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-800 bg-zinc-900/50 py-4 text-sm font-bold text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-900 hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-800 bg-zinc-900/50 py-4 text-sm font-bold text-zinc-200 transition hover:border-[#DC2626]/70 hover:bg-[#DC2626]/10 hover:text-white"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             Add Another Exercise

@@ -58,12 +58,12 @@ export default function Layout() {
         {/* Desktop Sidebar */}
         <aside className="hidden w-68 shrink-0 flex-col border-r border-zinc-800/90 bg-[#151518] lg:flex">
           <div className="flex items-center gap-3 px-6 py-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-950">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DC2626] text-white">
               <Dumbbell className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
               <span className="font-display text-xl font-bold tracking-tight text-white">
-                IRON<span className="text-zinc-400">LOG</span>
+                IRON<span className="text-[#DC2626]">LOG</span>
               </span>
               <p className="text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
                 Gym Session OS
@@ -77,14 +77,14 @@ export default function Layout() {
               onClick={handleQuickWorkoutAction}
               className={`group relative flex w-full items-center justify-between overflow-hidden rounded-xl px-4 py-3 text-sm font-bold transition ${
                 session
-                  ? 'border border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700'
-                  : 'bg-zinc-100 text-zinc-950 hover:bg-white'
+                  ? 'border border-[#DC2626]/50 bg-[#DC2626]/15 text-white hover:bg-[#DC2626]/25'
+                  : 'bg-[#DC2626] text-white hover:bg-[#B91C1C]'
               }`}
             >
               <span className="flex items-center gap-2">
                 {session ? (
                   <>
-                    <span className="inline-flex h-2 w-2 rounded-full bg-zinc-100" />
+                    <span className="inline-flex h-2 w-2 rounded-full bg-[#DC2626]" />
                     Resume Workout
                   </>
                 ) : (
@@ -95,7 +95,7 @@ export default function Layout() {
                 )}
               </span>
               {session && (
-                <span className="rounded-md bg-zinc-950 px-2 py-0.5 font-mono text-xs tabular-nums text-zinc-200">
+                <span className="rounded-md bg-zinc-950 px-2 py-0.5 font-mono text-xs tabular-nums text-red-300">
                   {formatDuration(elapsedSeconds)}
                 </span>
               )}
@@ -121,13 +121,13 @@ export default function Layout() {
                     {isActive && (
                       <motion.span
                         layoutId="sidebar-active-indicator"
-                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-zinc-100"
+                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#DC2626]"
                       />
                     )}
-                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-zinc-100' : 'text-zinc-500'}`} />
+                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-[#DC2626]' : 'text-zinc-500'}`} />
                     <span>{label}</span>
                     {to === '/workout' && session && (
-                      <span className="ml-auto rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-bold text-zinc-950">
+                      <span className="ml-auto rounded-full bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold text-white">
                         LIVE
                       </span>
                     )}
@@ -144,12 +144,12 @@ export default function Layout() {
               onClick={() => setBodyModalOpen(true)}
               className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
                 hasBodyProfile
-                  ? 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'
-                  : 'border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700'
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-[#DC2626]/60'
+                  : 'border-[#DC2626]/50 bg-[#DC2626]/10 text-white hover:bg-[#DC2626]/20'
               }`}
             >
               <span className="flex items-center gap-2 text-zinc-400">
-                <Ruler className="h-3.5 w-3.5 text-zinc-300" />
+                <Ruler className="h-3.5 w-3.5 text-[#DC2626]" />
                 Body Stats
               </span>
               <span className="font-mono text-[11px] font-bold text-zinc-200">
@@ -165,20 +165,20 @@ export default function Layout() {
               className="flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-700"
             >
               <span className="flex items-center gap-2 text-zinc-400">
-                <Scale className="h-3.5 w-3.5 text-zinc-300" />
+                <Scale className="h-3.5 w-3.5 text-[#DC2626]" />
                 Weight Unit
               </span>
               <span className="flex items-center rounded-lg bg-zinc-950 p-0.5 font-mono text-[11px] font-bold">
                 <span
                   className={`rounded-md px-2 py-0.5 transition ${
-                    unit === 'kg' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-500'
+                    unit === 'kg' ? 'bg-[#DC2626] text-white' : 'text-zinc-500'
                   }`}
                 >
                   KG
                 </span>
                 <span
                   className={`rounded-md px-2 py-0.5 transition ${
-                    unit === 'lbs' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-500'
+                    unit === 'lbs' ? 'bg-[#DC2626] text-white' : 'text-zinc-500'
                   }`}
                 >
                   LBS
@@ -208,11 +208,11 @@ export default function Layout() {
           {/* Mobile Header */}
           <header className="sticky top-0 z-30 flex items-center justify-between border-b border-zinc-800 bg-[#141417]/95 px-4 py-3 backdrop-blur-md lg:hidden">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#DC2626] text-white">
                 <Dumbbell className="h-4 w-4 stroke-[2.5]" />
               </div>
               <span className="font-display text-lg font-bold tracking-tight text-white">
-                IRON<span className="text-zinc-400">LOG</span>
+                IRON<span className="text-[#DC2626]">LOG</span>
               </span>
             </div>
 
@@ -244,15 +244,15 @@ export default function Layout() {
 
           {/* Floating Resume Banner when an active session is running and user is browsing other tabs */}
           {session && !isOnWorkoutPage && (
-            <div className="border-b border-zinc-800 bg-zinc-900 px-4 py-2.5">
+            <div className="border-b border-[#DC2626]/40 bg-[#DC2626]/10 px-4 py-2.5">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <Activity className="h-4 w-4 shrink-0 text-zinc-200" />
+                  <Activity className="h-4 w-4 shrink-0 text-[#DC2626]" />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-zinc-100 sm:text-sm">
+                    <p className="truncate text-xs font-bold text-white sm:text-sm">
                       {session.title}
                     </p>
-                    <p className="text-[11px] text-zinc-400">
+                    <p className="text-[11px] text-zinc-300">
                       {liveStats.exerciseCount} exercises • {liveStats.completedSets}/{liveStats.totalSets}{' '}
                       sets • {liveStats.totalVolume.toLocaleString()} {unit}
                     </p>
@@ -261,7 +261,7 @@ export default function Layout() {
                 <button
                   type="button"
                   onClick={() => navigate('/workout')}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#DC2626] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#B91C1C]"
                 >
                   <Clock className="h-3.5 w-3.5" />
                   <span className="font-mono tabular-nums">{formatDuration(elapsedSeconds)}</span>
@@ -287,14 +287,14 @@ export default function Layout() {
               end={end}
               className={({ isActive }) =>
                 `relative flex flex-col items-center justify-center rounded-xl py-1.5 text-[11px] font-medium transition ${
-                  isActive ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+                  isActive ? 'text-[#DC2626]' : 'text-zinc-500 hover:text-zinc-300'
                 }`
               }
             >
               <div className="relative">
                 <Icon className="h-5 w-5" />
                 {to === '/workout' && session && (
-                  <span className="absolute -top-0.5 -right-1.5 h-2 w-2 rounded-full bg-zinc-100" />
+                  <span className="absolute -top-0.5 -right-1.5 h-2 w-2 rounded-full bg-[#DC2626]" />
                 )}
               </div>
               <span className="mt-0.5 truncate">{label.split(' ')[0]}</span>

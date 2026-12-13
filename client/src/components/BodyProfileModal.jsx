@@ -119,7 +119,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
           >
             <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-100">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DC2626]/35 bg-[#DC2626]/15 text-[#DC2626]">
                   <Activity className="h-5 w-5" />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                       type="button"
                       onClick={() => switchHeightMode('cm')}
                       className={`rounded-md px-2 py-0.5 transition ${
-                        heightMode === 'cm' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
+                        heightMode === 'cm' ? 'bg-[#DC2626] text-white' : 'text-zinc-400'
                       }`}
                     >
                       CM
@@ -168,7 +168,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                       type="button"
                       onClick={() => switchHeightMode('ft')}
                       className={`rounded-md px-2 py-0.5 transition ${
-                        heightMode === 'ft' ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400'
+                        heightMode === 'ft' ? 'bg-[#DC2626] text-white' : 'text-zinc-400'
                       }`}
                     >
                       FT / IN
@@ -187,7 +187,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                       value={heightCmInput}
                       onChange={(e) => setHeightCmInput(e.target.value)}
                       placeholder="178"
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-12 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-12 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                     />
                     <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs text-zinc-500">
                       cm
@@ -204,7 +204,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                         value={feetInput}
                         onChange={(e) => setFeetInput(e.target.value)}
                         placeholder="5"
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                       />
                       <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-zinc-500">
                         ft
@@ -218,7 +218,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                         value={inchesInput}
                         onChange={(e) => setInchesInput(e.target.value)}
                         placeholder="10"
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-10 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                       />
                       <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-mono text-xs text-zinc-500">
                         in
@@ -244,7 +244,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                     value={weightInput}
                     onChange={(e) => setWeightInput(e.target.value)}
                     placeholder={unit === 'lbs' ? '165' : '75'}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-14 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                    className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-14 pl-4 font-mono text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                   />
                   <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 font-mono text-xs uppercase text-zinc-500">
                     {unit}
@@ -302,7 +302,7 @@ export default function BodyProfileModal({ open, onClose, onSaved }) {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-white disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#DC2626] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#B91C1C] disabled:opacity-60"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>{saving ? 'Saving...' : 'Save Body Stats'}</span>

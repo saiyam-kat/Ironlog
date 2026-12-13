@@ -24,11 +24,11 @@ export default function DatabaseStatusBanner() {
       <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           {isProd ? (
-            <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
+            <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" />
           ) : isPlaceholder ? (
-            <Database className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
+            <Database className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" />
           ) : (
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-zinc-300" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" />
           )}
           <div className="text-xs sm:text-sm">
             <p className="font-semibold text-zinc-100">
@@ -60,7 +60,7 @@ export default function DatabaseStatusBanner() {
           type="button"
           onClick={handleRetry}
           disabled={checking}
-          className="inline-flex items-center gap-1.5 self-start rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-60 sm:self-center"
+          className="inline-flex items-center gap-1.5 self-start rounded-lg bg-[#DC2626] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#B91C1C] disabled:opacity-60 sm:self-center"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`} />
           Recheck Status

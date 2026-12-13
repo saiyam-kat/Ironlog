@@ -16,7 +16,7 @@ function AppRoutes() {
   if (loading) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#111113] text-zinc-200">
-        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-zinc-100 text-zinc-950">
+        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-[#DC2626] text-white">
           <Dumbbell className="h-6 w-6 stroke-[2.5]" />
         </div>
         <p className="font-display text-sm font-semibold tracking-wide text-zinc-400">

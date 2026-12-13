@@ -91,7 +91,7 @@ export const QUICK_TEMPLATES = [
     id: 'push-day',
     title: 'Push Day — Chest, Shoulders & Triceps',
     tag: 'Push',
-    accent: 'bg-zinc-900 border-zinc-800 hover:border-zinc-600',
+    accent: 'bg-zinc-900 border-zinc-800 hover:border-[#DC2626]/70',
     exercises: [
       { name: 'Barbell Bench Press', muscleGroup: 'Chest', defaultSets: 3 },
       { name: 'Incline Dumbbell Press', muscleGroup: 'Chest', defaultSets: 3 },
@@ -104,7 +104,7 @@ export const QUICK_TEMPLATES = [
     id: 'pull-day',
     title: 'Pull Day — Back, Rear Delts & Biceps',
     tag: 'Pull',
-    accent: 'bg-zinc-900 border-zinc-800 hover:border-zinc-600',
+    accent: 'bg-zinc-900 border-zinc-800 hover:border-[#DC2626]/70',
     exercises: [
       { name: 'Lat Pulldown', muscleGroup: 'Back', defaultSets: 3 },
       { name: 'Barbell Bent-Over Row', muscleGroup: 'Back', defaultSets: 3 },
@@ -117,7 +117,7 @@ export const QUICK_TEMPLATES = [
     id: 'leg-day',
     title: 'Leg Day — Quads, Hamstrings & Calves',
     tag: 'Legs',
-    accent: 'bg-zinc-900 border-zinc-800 hover:border-zinc-600',
+    accent: 'bg-zinc-900 border-zinc-800 hover:border-[#DC2626]/70',
     exercises: [
       { name: 'Barbell Back Squat', muscleGroup: 'Legs', defaultSets: 4 },
       { name: 'Romanian Deadlift (RDL)', muscleGroup: 'Legs', defaultSets: 3 },
@@ -130,7 +130,7 @@ export const QUICK_TEMPLATES = [
     id: 'upper-power',
     title: 'Upper Body Strength',
     tag: 'Upper',
-    accent: 'bg-zinc-900 border-zinc-800 hover:border-zinc-600',
+    accent: 'bg-zinc-900 border-zinc-800 hover:border-[#DC2626]/70',
     exercises: [
       { name: 'Barbell Bench Press', muscleGroup: 'Chest', defaultSets: 4 },
       { name: 'Pull-Ups', muscleGroup: 'Back', defaultSets: 3 },

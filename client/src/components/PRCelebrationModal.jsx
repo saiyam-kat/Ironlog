@@ -45,7 +45,7 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
           </button>
 
           <div className="flex flex-col items-center text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-950">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DC2626] text-white">
               {hasPRs ? <Trophy className="h-8 w-8 stroke-[2.2]" /> : <CheckCircle2 className="h-8 w-8" />}
             </div>
 
@@ -55,8 +55,8 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
             <p className="mt-1 text-sm text-zinc-400">{workout.title}</p>
 
             {bwMultiples && (
-              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-200">
-                <Scale className="h-3.5 w-3.5 text-zinc-300" />
+              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#DC2626]/40 bg-[#DC2626]/10 px-3 py-1 text-xs font-semibold text-red-200">
+                <Scale className="h-3.5 w-3.5 text-[#DC2626]" />
                 You lifted {bwMultiples}× your own bodyweight today!
               </span>
             )}
@@ -97,8 +97,8 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
           {/* Broken PRs List */}
           {hasPRs && (
             <div className="mt-5 space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-zinc-300 uppercase">
-                <Flame className="h-3.5 w-3.5 text-zinc-300" />
+              <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-red-400 uppercase">
+                <Flame className="h-3.5 w-3.5 text-[#DC2626]" />
                 Personal Records Unlocked
               </div>
               <div className="max-h-52 space-y-2 overflow-y-auto pr-1">
@@ -111,7 +111,7 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
                   return (
                     <div
                       key={`${pr.exerciseName}-${pr.setNumber}-${index}`}
-                      className="flex items-center justify-between rounded-xl border border-zinc-700 bg-zinc-800/80 px-3.5 py-2.5"
+                      className="flex items-center justify-between rounded-xl border border-[#DC2626]/35 bg-[#DC2626]/[0.08] px-3.5 py-2.5"
                     >
                       <div>
                         <p className="text-sm font-semibold text-white">{pr.exerciseName}</p>
@@ -119,7 +119,7 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
                           {(pr.prTypes || []).map((t) => (
                             <span
                               key={t}
-                              className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950"
+                              className="rounded-md bg-[#DC2626] px-1.5 py-0.5 text-[10px] font-bold text-white"
                             >
                               {PR_TYPE_LABELS[t] || t}
                             </span>
@@ -161,7 +161,7 @@ export default function PRCelebrationModal({ result, unit, bodyWeightInUnit, onC
                 onClose();
                 onNavigate('/analytics');
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-100 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#DC2626] py-2.5 text-xs font-bold text-white transition hover:bg-[#B91C1C]"
             >
               <BarChart3 className="h-4 w-4" />
               See Progress Charts

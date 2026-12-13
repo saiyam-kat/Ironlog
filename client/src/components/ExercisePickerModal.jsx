@@ -68,7 +68,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-zinc-100">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DC2626]/35 bg-[#DC2626]/15 text-[#DC2626]">
                   <Dumbbell className="h-4.5 w-4.5" />
                 </div>
                 <div>
@@ -97,7 +97,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Bench Press, Squat, Lat Pulldown, or type a custom exercise..."
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-zinc-500 focus:border-zinc-400 focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder-zinc-500 focus:border-[#DC2626] focus:outline-none"
                 />
                 {query && (
                   <button
@@ -121,7 +121,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                     }}
                     className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                       selectedMuscle === group
-                        ? 'bg-zinc-100 text-zinc-950'
+                        ? 'bg-[#DC2626] text-white'
                         : 'border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
@@ -135,10 +135,10 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
             {query.trim() && !exactMatchExists && (
               <form
                 onSubmit={handleCreateCustom}
-                className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-700 bg-zinc-800/80 px-5 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DC2626]/35 bg-[#DC2626]/10 px-5 py-3"
               >
                 <div className="flex items-center gap-2 text-xs text-zinc-200">
-                  <Sparkles className="h-4 w-4 shrink-0 text-zinc-300" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#DC2626]" />
                   <span>
                     Create custom:{' '}
                     <strong className="font-semibold text-white">&ldquo;{query.trim()}&rdquo;</strong>
@@ -149,7 +149,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                     <select
                       value={customMuscle}
                       onChange={(e) => setCustomMuscle(e.target.value)}
-                      className="rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200 focus:border-zinc-400 focus:outline-none"
+                      className="rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200 focus:border-[#DC2626] focus:outline-none"
                     >
                       {MUSCLE_GROUPS.map((g) => (
                         <option key={g} value={g}>
@@ -160,7 +160,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                   )}
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-bold text-zinc-950 transition hover:bg-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#DC2626] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#B91C1C]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Custom
@@ -187,7 +187,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                       key={item.name}
                       type="button"
                       onClick={() => handlePick(item)}
-                      className="flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-left transition hover:border-zinc-600 hover:bg-zinc-800/70"
+                      className="flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-left transition hover:border-[#DC2626]/50 hover:bg-zinc-800/70"
                     >
                       <div>
                         <p className="text-sm font-semibold text-white">{item.name}</p>
@@ -206,8 +206,8 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
                       <span
                         className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                           added
-                            ? 'bg-zinc-100 text-zinc-950'
-                            : 'border border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-100 hover:text-zinc-950'
+                            ? 'bg-[#DC2626] text-white'
+                            : 'border border-zinc-700 bg-zinc-800 text-zinc-200 hover:border-[#DC2626] hover:bg-[#DC2626] hover:text-white'
                         }`}
                       >
                         {added ? (
@@ -233,7 +233,7 @@ export default function ExercisePickerModal({ open, onClose, onAddExercise }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-zinc-100 px-5 py-2 text-xs font-bold text-zinc-950 transition hover:bg-white"
+                className="rounded-xl bg-[#DC2626] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#B91C1C]"
               >
                 Done Selecting
               </button>
